@@ -4,6 +4,25 @@
    la interfaz solo renderiza entradas con status:'published'. */
 window.ALSINA_PUBLICATIONS = [
   {
+    id: 'servicios-digitales-municipales',
+    slug: 'servicios-digitales-municipales',
+    title: '135 ventanillas: qué trámites se pueden hacer por internet en cada municipio bonaerense',
+    summary: 'Revisamos los sitios oficiales de los 135 municipios bonaerenses. Casi todos explican cómo hacer el trámite; muy pocos dejan terminarlo sin ir a la ventanilla. Promedio provincial: 44,6 sobre 100.',
+    format: 'note',
+    primaryTopic: 'state-public-management',
+    secondaryTags: ['institucional', 'gobierno digital', 'trámites', 'servicios municipales'],
+    accessType: 'free',
+    requiredPlan: null,
+    author: null,
+    publishedAt: '2026-12-10',
+    period: null,
+    frequency: null,
+    coverImage: null,
+    url: '/informes/servicios-digitales-municipales',
+    featured: false,
+    status: 'published',
+  },
+  {
     id: 'mayores-contribuyentes',
     slug: 'mayores-contribuyentes',
     title: 'Mayores contribuyentes: quiénes votan las tasas y la deuda de tu municipio',
