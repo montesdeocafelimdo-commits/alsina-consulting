@@ -4,6 +4,25 @@
    la interfaz solo renderiza entradas con status:'published'. */
 window.ALSINA_PUBLICATIONS = [
   {
+    id: 'mayores-contribuyentes',
+    slug: 'mayores-contribuyentes',
+    title: 'Mayores contribuyentes: quiénes votan las tasas y la deuda de tu municipio',
+    summary: 'En los 135 municipios bonaerenses, la mitad de los votos que crean una tasa o autorizan deuda son de vecinos que integran una nómina anual. Cómo se arma la lista, cuántos votos hacen falta y qué puede publicar cada municipio.',
+    format: 'note',
+    primaryTopic: 'state-public-management',
+    secondaryTags: ['institucional', 'concejos deliberantes', 'tasas', 'endeudamiento municipal'],
+    accessType: 'free',
+    requiredPlan: null,
+    author: null,
+    publishedAt: '2026-12-10',
+    period: null,
+    frequency: null,
+    coverImage: null,
+    url: '/informes/mayores-contribuyentes',
+    featured: false,
+    status: 'published',
+  },
+  {
     id: 'transferencias-municipios-sep-2026',
     slug: 'transferencias-municipios-sep-2026',
     title: 'Los municipios cobran menos porque la Provincia recauda menos',

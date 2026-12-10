@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/api/webhook", "destination": "/api/mercadopago-webhook" },
-    { "source": "/quienes-somos", "destination": "/quienes-somos.html" }
+    { "source": "/quienes-somos", "destination": "/quienes-somos.html" },
+    { "source": "/informes/mayores-contribuyentes", "destination": "/informes/mayores-contribuyentes.html" }
   ],
   "redirects": [
     { "source": "/que-es-alsina.html", "destination": "/quienes-somos", "permanent": true },
