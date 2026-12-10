@@ -17,7 +17,7 @@ window.ALSINA_PUBLICATIONS = [
     publishedAt: '2026-12-10',
     period: null,
     frequency: null,
-    coverImage: null,
+    coverImage: '/assets/img/informes/mayores-contribuyentes.jpg',
     url: '/informes/mayores-contribuyentes',
     featured: false,
     status: 'published',
