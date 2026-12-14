@@ -17,3 +17,8 @@ electoral_data_normalized.json
 informes/alsina-*.html
 supabase/.temp/
 .env*
+# 135 ventanillas: la carpeta es de trabajo (datos, scripts). Al sitio solo van las fichas por municipio.
+/135-ventanillas/*
+!/135-ventanillas/*/
+/135-ventanillas/*/*
+!/135-ventanillas/*/index.html

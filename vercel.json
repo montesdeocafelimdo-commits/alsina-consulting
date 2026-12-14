@@ -9,9 +9,17 @@
     { "source": "/que-es-alsina.html", "destination": "/quienes-somos", "permanent": true },
     { "source": "/paga-no-construye.html", "destination": "/obra-nacional-pba-2027.html", "permanent": true },
     { "source": "/presupuesto-pba/datos", "destination": "/presupuesto-pba", "permanent": true },
-    { "source": "/presupuesto-pba/datos/", "destination": "/presupuesto-pba", "permanent": true }
+    { "source": "/presupuesto-pba/datos/", "destination": "/presupuesto-pba", "permanent": true },
+    { "source": "/135-ventanillas", "destination": "/informes/servicios-digitales-municipales", "permanent": false },
+    { "source": "/135-ventanillas/", "destination": "/informes/servicios-digitales-municipales", "permanent": false }
   ],
   "headers": [
+    {
+      "source": "/135-ventanillas/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/api/(.*)",
       "headers": [
