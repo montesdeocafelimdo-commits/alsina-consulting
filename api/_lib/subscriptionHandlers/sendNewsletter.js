@@ -119,12 +119,33 @@ async function getRecipients(supa) {
   } catch (err) {
     contactsError = err.message;
   }
+
+  // 3. Mails sumados a mano (2026-12-17). Viven en la variable de entorno
+  // NEWSLETTER_EXTRA_EMAILS de Vercel, separados por coma, y no en el repo
+  // porque es público. Respetan las bajas igual que los contactos.
+  const extraEmails = String(process.env.NEWSLETTER_EXTRA_EMAILS || '').split(/[\s,;]+/).map(normEmail).filter(Boolean);
+  let fromExtra = 0;
+  let unsubEmailsExtra = new Set();
+  try {
+    const unsubs = await selectAll(supa, 'audit_logs', 'after', q => q.eq('action', 'newsletter_unsubscribe'));
+    unsubEmailsExtra = new Set(unsubs.map(u => normEmail(u.after?.email)));
+  } catch (_) { /* si no se pudo leer, igual se filtran las bajas de cuentas */ }
+  for (const email of extraEmails) {
+    if (!looksLikeEmail(email)) { skipped.mailInvalido++; continue; }
+    if (blocked.has(email)) { skipped.bajaCuenta++; continue; }
+    if (unsubEmailsExtra.has(email)) { skipped.bajaContacto++; continue; }
+    if (seen.has(email)) { skipped.duplicado++; continue; }
+    seen.add(email);
+    recipients.push({ accountId: null, email, source: 'manual' });
+    fromExtra++;
+  }
+
   // 2026-10-20: `contacts` no existe en producción (api/subscribe.js falla
   // desde antes). Si la tabla no existe no hay a quién sumar, así que el
   // envío no se frena; cualquier otro error sí lo frena.
   const contactsTableMissing = /schema cache|does not exist/i.test(contactsError || '');
 
-  return { recipients, stats: { total: recipients.length, fromAccounts, fromContacts: recipients.length - fromAccounts, contactsTotal, skipped, contactsError, contactsTableMissing } };
+  return { recipients, stats: { total: recipients.length, fromAccounts, fromContacts: recipients.length - fromAccounts - fromExtra, fromExtra, extraTotal: extraEmails.length, contactsTotal, skipped, contactsError, contactsTableMissing } };
 }
 
 const unsubscribeUrl = r => `https://www.alsinaar.com/api/subscriptions/unsubscribe?token=${r.accountId ? buildUnsubscribeToken(r.accountId) : buildEmailUnsubscribeToken(r.email)}`;
