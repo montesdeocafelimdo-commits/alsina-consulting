@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es-AR"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrá a la municipalidad</title>
+<meta name="claude:search" content="Recorrido 3D por una municipalidad imaginada, vista sin techo o caminando sala por sala. Cada sala tiene un objeto que se toca y abre una parte de un plan de gobierno local. Imágenes realistas hechas con IA sobre un edificio de cajas, con un planito que marca dónde estás.">
+<meta name="description" content="Recorrido por una municipalidad imaginada en el primer día de gobierno. Cada sala abre una parte del plan de Chascomús Primero.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="motor/estilo.css"><link rel="stylesheet" href="marca.css"></head><body>
+<canvas id="vista" tabindex="0" aria-label="Vista del edificio. Con las flechas arriba y abajo se camina."></canvas>
+<div id="puntos"></div>
+<header class="tope"><button class="marca" id="marca"></button>
+<nav class="modos" aria-label="Vista"><button data-m="maqueta">Sin techo</button><button data-m="caminar">Caminar</button></nav>
+<a class="saltar"></a></header>
+<section class="cartel" id="cartel" aria-live="polite"><h1></h1><p></p><button class="boton"></button></section>
+<button class="plano" id="plano" aria-label="Volver a la vista sin techo"></button>
+<nav class="salas" id="salas" aria-label="Salas"></nav>
+<p class="aviso" id="aviso"></p>
+<div class="velo" id="velo" hidden></div>
+<aside class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Detalle" hidden><div class="hojatop"><b></b><button class="cerrar"></button></div><div class="marco"></div></aside>
+<form class="ajuste" id="ajuste" hidden></form>
+<script src="motor/three.min.js"></script><script src="assets/lista.js"></script><script src="motor/piezas.js"></script><script src="edificio.js"></script><script src="contenido.js"></script><script src="motor/recorrido.js"></script>
+</body></html>
